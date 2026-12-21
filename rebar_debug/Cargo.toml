@@ -1,0 +1,9 @@
+[package]
+name = "rebar_debug"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rebar_core = {path = "../rebar_core"}
+image = "0.25.10"
+glam = "0.34.3"

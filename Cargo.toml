@@ -1,0 +1,5 @@
+[workspace]
+members = [
+    "rebar_core", "rebar_debug",
+]
+resolver = "2"
