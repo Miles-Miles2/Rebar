@@ -10,9 +10,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>>{
     let mut vec: Vec<Rgb<u8>> = vec![Rgb([0,0,0]); w*h];
     for x in 0..w {
         for y in 0..h {
-            if x % 16 == y % 16{
+            if x <32 && y < 64 {
                 //println!("{}", y*w + x);
-                vec[y*w + x] = Rgb([255, 255, 255]);
+                vec[y*w + x] = Rgb([0, 255, 255]);
             }
             else {
                 vec[y*w + x] = Rgb([0, 0, 0]);
@@ -23,6 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>>{
     io::save_img(&vec, w, h, "test.png")?;
     */
 
+    //io::create_test_image();
     //testVec();
     testBasicBoxRaycast();
 
@@ -46,17 +47,17 @@ fn testVec() {
 fn testBasicBoxRaycast() {
     let s = Scene::from_obj("./cub.obj");
 
-    let xRes: u16 = 256;
-    let yRes: u16 = 256;
+    let yRes: usize = 1024;
+    let xRes: usize = 1024;
     let mut cam = Camera::new(90.0, xRes, yRes);
-    cam.set_pos(Vec3::new(0.0, 0.0, -10.0));
+    cam.set_pos(Vec3::new(0.0, 0.0, 10.0));
     cam.set_rot_eulerYXZ(Vec3::new(0.0, 0.0, 0.0));
 
-    let mut imgArr: Vec<Rgb<u8>> = vec![Rgb([0, 0, 0]); (xRes as usize *yRes as usize)];
+    let mut imgArr: Vec<Rgb<u8>> = vec![Rgb([0, 0, 0]); (xRes as usize * yRes as usize)];
     for x in 0..xRes {
         for y in 0..yRes {
             let color: Rgb<u8> = cam.raycast_pixel(x, y, &s);
-            imgArr[(y*xRes + x) as usize] = color;
+            imgArr[((y * xRes) as usize + x as usize)] = color;
             //println!("pixel: {}, {}", x, y);
         }
     }

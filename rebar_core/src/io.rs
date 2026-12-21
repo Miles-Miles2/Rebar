@@ -5,7 +5,10 @@ pub fn create_test_image() -> Result<(), Box<dyn std::error::Error>>{
     let mut img = RgbImage::new(256, 256);
     for x in 0..256 {
         for y in 0..256 {
-            img.put_pixel(x, y, Rgb([(x<<4 % 16) as u8, 0, 0]));
+            if (x < 32 && y < 32) {
+                img.put_pixel(x, y, Rgb([255, 255, 255]));
+            }
+            
         }
     }
 
